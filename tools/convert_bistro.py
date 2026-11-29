@@ -47,6 +47,7 @@ for variant, fbx in sorted(fbxs.items()):
     try: bpy.ops.file.pack_all()
     except Exception as e: warnings.append("Pack images: "+str(e))
     bpy.ops.wm.save_as_mainfile(filepath=str(root/"MASTER.blend"))
+    print("BISTRO_MASTER_SAVED",variant,flush=True)
     for f in src.rglob("*.pyscene"):
         dest=root/"source-pyscene"/f.relative_to(src)
         dest.parent.mkdir(parents=True,exist_ok=True)
@@ -74,7 +75,14 @@ for variant, fbx in sorted(fbxs.items()):
             return None
         finally:
             img.filepath_raw=oldpath
-            img.file_format=oldformat
+            # Blender exposes DDS as an empty/unsupported output format enum.
+            # The MASTER was saved before exporting; never assign an invalid
+            # output enum back to an imported DDS image.
+            if oldformat and oldformat != "PNG":
+                try:
+                    img.file_format=oldformat
+                except (TypeError, ValueError):
+                    warnings.append("Original output format cannot be restored: "+img.name+" / "+str(oldformat))
     def material(mat):
         key=mat.name if mat else None
         if key in matmap: return matmap[key]
