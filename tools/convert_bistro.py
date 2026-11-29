@@ -118,6 +118,9 @@ for variant, fbx in sorted(fbxs.items()):
                         if s and s.is_linked:
                             warnings.append("Native map not bound: "+mat.name+" / "+name)
                 else: warnings.append("No Principled shader: "+mat.name)
+        if not math.isfinite(ior) or ior<=0:
+            warnings.append("Invalid source IOR replaced in native candidate: "+str(key))
+            ior=1.5
         info.update(baseColor=[unit(v) for v in base],roughness=rough,metallic=metallic,transmission=transmission,ior=ior,textureSet=pbr["id"])
         matlist.append(info); sets.append(pbr)
         return mid
@@ -149,6 +152,7 @@ for variant, fbx in sorted(fbxs.items()):
             grouped=collections.defaultdict(list)
             for tri in mesh.loop_triangles: grouped[tri.material_index].append(tri.index)
             object_count=0
+            bad_uv=0; bad_normal=0; degenerate_normal=0
             for slot, ids in sorted(grouped.items()):
                 mat=evaluated.material_slots[slot].material if slot<len(evaluated.material_slots) else None
                 mid=material(mat)
@@ -157,10 +161,26 @@ for variant, fbx in sorted(fbxs.items()):
                     for ti in ids[start:start+50000]:
                         tri=mesh.loop_triangles[ti]
                         face=[]
-                        for li in (list(reversed(tri.loops)) if mirrored else tri.loops):
+                        loop_ids=list(reversed(tri.loops)) if mirrored else list(tri.loops)
+                        face_normal=None
+                        for li in loop_ids:
                             loop=mesh.loops[li]
                             uvv=tuple(float(v) for v in uv.data[li].uv) if uv else (0.,0.)
+                            if not all(math.isfinite(v) for v in uvv):
+                                bad_uv+=1
+                                uvv=tuple(v if math.isfinite(v) else 0. for v in uvv)
                             n=xyz((normal_matrix@loop.normal).normalized())
+                            if not all(math.isfinite(v) for v in n) or sum(v*v for v in n)<1.e-20:
+                                bad_normal+=1
+                                if face_normal is None:
+                                    a,b,c=(Vector(points[mesh.loops[k].vertex_index]) for k in loop_ids)
+                                    q=(b-a).cross(c-a)
+                                    if all(math.isfinite(v) for v in q) and q.length_squared>1.e-20:
+                                        face_normal=list(q.normalized())
+                                    else:
+                                        degenerate_normal+=1
+                                        face_normal=[0.,1.,0.]
+                                n=face_normal
                             key=(loop.vertex_index,uvv,tuple(n))
                             if key not in index:
                                 index[key]=len(vertices);vertices.append(points[loop.vertex_index]);tex.append(uvv);normals.append(n)
@@ -174,7 +194,9 @@ for variant, fbx in sorted(fbxs.items()):
                     instances.append({"id":"obj_"+gid,"parent":obj.name,"geometry":gid,"material":mid,"position":[0,0,0],"size":[1,1,1],"rotationY":0})
                     object_count+=len(faces)
             if object_count!=len(mesh.loop_triangles): raise RuntimeError("Triangle count mismatch "+obj.name)
-            total+=object_count;stats.append({"object":obj.name,"triangles":object_count})
+            if bad_uv or bad_normal:
+                warnings.append("Repaired invalid native vertex attributes: "+obj.name+" UV corners="+str(bad_uv)+" normal corners="+str(bad_normal)+" degenerate triangles="+str(degenerate_normal))
+            total+=object_count;stats.append({"object":obj.name,"triangles":object_count,"invalid_uv_corners_repaired":bad_uv,"invalid_normal_corners_repaired":bad_normal,"degenerate_normal_triangles":degenerate_normal})
         finally:
             evaluated.to_mesh_clear()
     if not total: raise RuntimeError("No triangles")
@@ -191,6 +213,7 @@ for variant, fbx in sorted(fbxs.items()):
     dump(native/"lighting/day.json",{"format":"m3d-lighting-v1","hour":14.75,"lights":[]})
     dump(native/"scene.json",{"format":"m3d-scene-v16","name":"Bistro 5.2 "+variant+" - experimental","version":1,"units":"m","sectors":[{"id":variant,"geometry":geometry,"instances":["instances/objects.json"],"materials":["materials/surfaces.json"],"pbr":["pbr/surfaces.json"],"cameras":["cameras/views.json"],"lighting":["lighting/day.json"],"environment":[]}]})
     report={"variant":variant,"source":str(fbx.relative_to(src)),"triangles":total,"objects":len(stats),"chunks":len(geometry),"materials":len(matlist),"bounds":[box_min,box_max],"material_limit_256_exceeded":len(matlist)>256,"warnings":sorted(set(warnings)),"objects_detail":stats,"status":"EXPERIMENTAL_NOT_RUNTIME_VALIDATED"}
+    report["attribute_repairs"]={k:sum(o[k] for o in stats) for k in ("invalid_uv_corners_repaired","invalid_normal_corners_repaired","degenerate_normal_triangles")}
     dump(root/"conversion-report.json",report)
     reports.append(report)
     print("BISTRO_CONVERTED",variant,total,len(matlist),flush=True)
