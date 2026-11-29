@@ -1,0 +1,94 @@
+name: Convert Bistro 5.2 offline (no engine build)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/convert-bistro.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bistro-conversion-001
+  cancel-in-progress: false
+jobs:
+  convert:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+          python3 -m py_compile tools/convert_bistro.py
+      - name: Acquire immutable source
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 900 -o Bistro_v5_2.zip https://github.com/glaby91/bistro52/releases/download/v5.2-original/Bistro_v5_2.zip
+          echo '0d50e3c724c6c5da19f8eb99ad3f53e36fec37ffa2df9621f9ccf0603f3934e1  Bistro_v5_2.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,pathlib,stat
+          with zipfile.ZipFile('Bistro_v5_2.zip') as z:
+              assert len(z.infolist())==644
+              for f in z.infolist():
+                  p=pathlib.PurePosixPath(f.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and not stat.S_ISLNK(f.external_attr>>16)
+              assert z.testzip() is None
+              z.extractall('source')
+          PY
+          df -h .
+      - name: Convert interior and exterior
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          blender -b --python-exit-code 1 --python tools/convert_bistro.py -- source output | tee output/blender.log
+          test -s output/conversion-report.json
+      - name: Verify native candidate structure and triangle totals
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,math
+          def read(p): return json.loads(p.read_text())
+          for v in ('bistrointerior','bistroexterior'):
+              root=pathlib.Path('output')/v
+              assert (root/'MASTER.blend').stat().st_size>0
+              r=root/'warp-candidate'
+              s=read(r/'scene.json')['sectors'][0]
+              m=read(root/'conversion-report.json')
+              count=0; ids=set()
+              for f in s['geometry']:
+                  for g in read(r/f)['meshes']:
+                      assert g['id'] not in ids
+                      ids.add(g['id'])
+                      n=len(g['vertices'])
+                      assert 0<n<=150000 and len(g['uv'])==len(g['normals'])==n
+                      assert all(len(p)==3 and all(math.isfinite(x) for x in p) for p in g['vertices'])
+                      assert all(len(p)==2 and all(math.isfinite(x) for x in p) for p in g['uv'])
+                      assert all(len(p)==3 and all(math.isfinite(x) for x in p) for p in g['normals'])
+                      assert 0<len(g['faces'])<=50000
+                      assert all(len(f)==3 and all(isinstance(i,int) and 0<=i<n for i in f) for f in g['faces'])
+                      count+=len(g['faces'])
+              inst=read(r/s['instances'][0])['instances']
+              mats=read(r/s['materials'][0])['materials']
+              sets=read(r/s['pbr'][0])['sets']
+              assert len(inst)==len(ids) and {x['geometry'] for x in inst}==ids
+              assert len({x['id'] for x in inst})==len(inst)
+              assert all(x['material'] in {m['id'] for m in mats} for x in inst)
+              assert all(x['textureSet'] in {t['id'] for t in sets} for x in mats)
+              assert all((r/t['imageFile']).is_file() for t in sets if 'imageFile' in t)
+              assert count==m['triangles'] and count>0
+              print(v,count,'triangles',len(mats),'materials; structural check only')
+              if len(mats)>256: print('WARNING: exceeds historical 256 active material limit; not runtime compatible as-is')
+          PY
+      - name: Attach source license
+        if: always()
+        run: |
+          mkdir -p output
+          find source -iname 'LICENSE.txt' -print -quit | while read -r f; do cp "$f" output/LICENSE-original.txt; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bistro52-conversion-001-experimental
+          path: output/
+          compression-level: 1
+          retention-days: 14
+          if-no-files-found: error
