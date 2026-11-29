@@ -1,0 +1,56 @@
+name: Publish verified Bistro 5.2 original
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-bistro.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bistro-original-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download, verify and inspect license
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 480 --output Bistro_v5_2.zip https://developer.nvidia.com/bistro
+          printf '%s  %s\n' '0d50e3c724c6c5da19f8eb99ad3f53e36fec37ffa2df9621f9ccf0603f3934e1' Bistro_v5_2.zip > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          python - <<'PY'
+          import pathlib, zipfile, json, hashlib
+          p=pathlib.Path("Bistro_v5_2.zip")
+          assert p.stat().st_size==894377473
+          with zipfile.ZipFile(p) as z:
+              assert len(z.infolist())==644
+              bad=z.testzip()
+              if bad: raise SystemExit("CRC failure: "+bad)
+              names=z.namelist()
+              licenses=[n for n in names if pathlib.PurePosixPath(n).name.lower()=="license.txt"]
+              if len(licenses)!=1: raise SystemExit("Expected exactly one original LICENSE.txt")
+              license_bytes=z.read(licenses[0])
+              s=license_bytes.decode("utf-8",errors="replace").lower()
+              if not (("creativecommons.org/licenses/by/4.0" in s or "attribution 4.0 international" in s or "cc by 4.0" in s) and "noncommercial" not in s[:2000] and "non-commercial" not in s[:2000]):
+                  raise SystemExit("License requires manual review")
+              pathlib.Path("LICENSE-original.txt").write_bytes(license_bytes)
+              inventory=[dict(name=x.filename,bytes=x.file_size,crc=f"{x.CRC:08x}") for x in z.infolist()]
+              pathlib.Path("inventory.json").write_text(json.dumps(inventory,indent=2))
+          print("Original verified; 644 entries and license check passed.")
+          PY
+      - name: Publish original archive as release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v5.2-original >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite. Review manually."
+            exit 1
+          fi
+          gh release create v5.2-original Bistro_v5_2.zip SHA256SUMS.txt LICENSE-original.txt inventory.json --target "${GITHUB_SHA}" --title "Amazon Lumberyard Bistro 5.2 — original" --notes "Unmodified NVIDIA ORCA source archive. Attribution: Amazon Lumberyard, Amazon Lumberyard Bistro, Open Research Content Archive (ORCA), July 2017. Source: https://developer.nvidia.com/orca/amazon-lumberyard-bistro . Original license included. SHA-256 and ZIP inventory attached. No WARP conversion in this release."
+          gh release view v5.2-original --json url,assets
