@@ -2,7 +2,7 @@ name: Convert Bistro 5.2 offline (no engine build)
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/convert-bistro.yml]
+    paths: [.github/workflows/convert-bistro.yml, tools/convert_bistro.py]
   workflow_dispatch:
 permissions:
   contents: read
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Bistro52-conversion-001-experimental
+          name: Bistro52-conversion-003-experimental
           path: output/
           compression-level: 1
           retention-days: 14
