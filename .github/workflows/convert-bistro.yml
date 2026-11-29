@@ -17,10 +17,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Blender
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender
-          blender --version
+          sudo apt-get install -y libgl1 libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libxkbcommon0 libgomp1
+          # Official Blender bundle includes its own matching OCIO configuration.
+          version=3.6.5
+          archive="blender-$version-linux-x64.tar.xz"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 -o "$RUNNER_TEMP/$archive" "https://download.blender.org/release/Blender3.6/$archive"
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          blender_dir="$RUNNER_TEMP/blender-$version-linux-x64"
+          test -x "$blender_dir/blender"
+          echo "$blender_dir" >> "$GITHUB_PATH"
+          env -u OCIO -u BLENDER_SYSTEM_DATAFILES -u BLENDER_SYSTEM_SCRIPTS "$blender_dir/blender" --version
           python3 -m py_compile tools/convert_bistro.py
+          # Fail before downloading the scene if the exact importer prerequisite is broken.
+          env -u OCIO -u BLENDER_SYSTEM_DATAFILES -u BLENDER_SYSTEM_SCRIPTS "$blender_dir/blender" -b --factory-startup --python-exit-code 1 --python-expr 'import bpy; im=bpy.data.images.new("ocio_probe",2,2); im.colorspace_settings.name="Non-Color"; assert im.colorspace_settings.name=="Non-Color"; im.colorspace_settings.name="sRGB"; bpy.ops.mesh.primitive_cube_add(); m=bpy.context.object.data; m.calc_normals_split(); assert len(m.loops[0].normal)==3; print("BISTRO_IMPORT_PREFLIGHT_OK")'
       - name: Acquire immutable source
         run: |
           set -euo pipefail
@@ -41,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p output
-          blender -b --python-exit-code 1 --python tools/convert_bistro.py -- source output | tee output/blender.log
+          env -u OCIO -u BLENDER_SYSTEM_DATAFILES -u BLENDER_SYSTEM_SCRIPTS blender -b --factory-startup --python-exit-code 1 --python tools/convert_bistro.py -- source output 2>&1 | tee output/blender.log
           test -s output/conversion-report.json
       - name: Verify native candidate structure and triangle totals
         run: |
