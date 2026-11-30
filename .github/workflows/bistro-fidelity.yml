@@ -1,0 +1,158 @@
+name: Preserve Bistro 001 and prepare fidelity 002
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/bistro-fidelity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bistro-fidelity-002
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preserve exact successful 001 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=bistro-001
+          if gh release view "$tag" --json assets --jq '.assets[] | select(.name=="Bistro-001.zip") | .name' | grep -qx Bistro-001.zip; then
+            echo "Existing baseline release found; no overwrite."
+            exit 0
+          fi
+          gh api repos/glaby91/bistro52/actions/artifacts/15335586743 > artifact-metadata.json
+          python3 - <<'PY'
+          import json
+          a=json.load(open('artifact-metadata.json'))
+          assert a['id']==15335586743 and not a['expired']
+          assert a['workflow_run']['id']==46325187163
+          assert a['size_in_bytes']==1909328281
+          PY
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 1200 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o Bistro-001.zip https://api.github.com/repos/glaby91/bistro52/actions/artifacts/15335586743/zip
+          python3 - <<'PY'
+          import json,zipfile,pathlib
+          p=pathlib.Path('Bistro-001.zip')
+          assert 0<p.stat().st_size<2*1024**3
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              for v,n,m in [('bistrointerior',1043077,71),('bistroexterior',2829226,132)]:
+                  r=json.loads(z.read(v+'/conversion-report.json'))
+                  assert r['triangles']==n and r['materials']==m
+                  assert z.getinfo(v+'/MASTER.blend').file_size>0
+                  assert z.getinfo(v+'/warp-candidate/scene.json').file_size>0
+              assert z.getinfo('LICENSE-original.txt').file_size>0
+          PY
+          sha256sum Bistro-001.zip > SHA256SUMS-001.txt
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target 378ec35a5576cb291153ee9d6d5f3ce96e17a367 --title "Bistro 001 — immutable baseline" --notes-file docs/BISTRO-001.md --prerelease
+          fi
+          gh release upload "$tag" Bistro-001.zip SHA256SUMS-001.txt artifact-metadata.json
+          gh release view "$tag" --json assets,url
+  fidelity:
+    needs: preserve
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and check Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libxkbcommon0 libgomp1
+          version=3.6.5
+          archive="blender-$version-linux-x64.tar.xz"
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 600 -o "$RUNNER_TEMP/$archive" "https://download.blender.org/release/Blender3.6/$archive"
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-$version-linux-x64" >> "$GITHUB_PATH"
+          python3 -m py_compile tools/fidelity_bistro_002.py
+      - name: Retrieve verified original and baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download bistro-001 -p Bistro-001.zip -p SHA256SUMS-001.txt
+          sha256sum -c SHA256SUMS-001.txt
+          curl --fail --location --retry 3 --max-time 900 -o Bistro_v5_2.zip https://github.com/glaby91/bistro52/releases/download/v5.2-original/Bistro_v5_2.zip
+          echo '0d50e3c724c6c5da19f8eb99ad3f53e36fec37ffa2df9621f9ccf0603f3934e1  Bistro_v5_2.zip' | sha256sum -c -
+          mkdir -p output
+          python3 - <<'PY'
+          import pathlib,zipfile,stat,json,hashlib
+          def safe(z):
+              for f in z.infolist():
+                  p=pathlib.PurePosixPath(f.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and not stat.S_ISLNK(f.external_attr>>16)
+          with zipfile.ZipFile('Bistro_v5_2.zip') as z:
+              safe(z);assert z.testzip() is None;z.extractall('source')
+          hashes={}
+          with zipfile.ZipFile('Bistro-001.zip') as z:
+              safe(z)
+              for v in ('bistrointerior','bistroexterior'):
+                  prefix=v+'/warp-candidate/'
+                  manifest=json.loads(z.read(prefix+'scene.json'))
+                  for kind in ('geometry','instances'):
+                      for rel in manifest['sectors'][0][kind]:
+                          h=hashlib.sha256()
+                          with z.open(prefix+rel) as f:
+                              for b in iter(lambda:f.read(1<<20),b''):h.update(b)
+                          hashes[prefix+rel]=h.hexdigest()
+                  for path in [v+'/MASTER.blend',v+'/conversion-report.json',prefix+'scene.json']+[prefix+x for k in ('materials','pbr') for x in manifest['sectors'][0][k]]:
+                      z.extract(path,'baseline')
+              z.extract('LICENSE-original.txt','output')
+          pathlib.Path('output/geometry-baseline-sha256.json').write_text(json.dumps(hashes,indent=2))
+          PY
+      - name: Build non-destructive fidelity overlay
+        run: |
+          set -euo pipefail
+          env -u OCIO -u BLENDER_SYSTEM_DATAFILES -u BLENDER_SYSTEM_SCRIPTS blender -b --factory-startup --python-exit-code 1 --python tools/fidelity_bistro_002.py -- "$PWD/baseline" "$PWD/source" "$PWD/output" 2>&1 | tee output/blender.log
+      - name: Verify no geometry changed and every authoring asset resolves
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,math
+          root=pathlib.Path('output')
+          def read(p):return json.loads(p.read_text())
+          for v,n,m in [('bistrointerior',1043077,71),('bistroexterior',2829226,132)]:
+              base=pathlib.Path('baseline')/v/'warp-candidate';dst=root/v/'warp-candidate'
+              a=read(base/'scene.json')['sectors'][0];b=read(dst/'scene.json')['sectors'][0]
+              assert a==b
+              assert not (dst/'geometry').exists() and not (dst/'instances').exists()
+              mats=read(dst/b['materials'][0])['materials'];orig=read(base/a['materials'][0])['materials']
+              assert len(mats)==m and [x['id'] for x in mats]==[x['id'] for x in orig]
+              assert all(0<=x['transmission']<=1 for x in mats)
+              for mat in read(dst/'authoring/materials.json')['materials']:
+                  for entries in mat['maps'].values():
+                      for entry in entries:
+                          if entry['asset']:
+                              p=(dst/entry['asset']).resolve()
+                              assert p.is_relative_to(dst.resolve()) and p.stat().st_size>0
+              report=read(root/v/'fidelity-report.json')
+              assert report['triangles']==n
+              print(v,report['nativeEdits'],report['fbxLights'],report['preservedMapReferences'],report['unresolvedMapReferences'])
+          assert read(root/'geometry-baseline-sha256.json')
+          PY
+          cat > output/README.txt <<'EOF'
+          Bistro 002 authoring overlay (NOT a standalone scene).
+          Extract immutable Bistro-001.zip to a NEW directory, then merge this
+          overlay preserving the variant/warp-candidate paths. Never overwrite
+          the reference copy. Geometry and instances are not included or altered.
+          Source PBR maps preserved as authoring assets, not bound by current WARP.
+          Light inventory and static PyScene inspection are not native lighting.
+          No engine change or runtime validation. See fidelity-report.json.
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bistro-002-fidelity-overlay
+          path: output/
+          compression-level: 1
+          retention-days: 30
+          if-no-files-found: error
