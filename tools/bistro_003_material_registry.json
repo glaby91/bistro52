@@ -1,0 +1,1021 @@
+{
+  "bistrointerior": {
+    "mat_0000": {
+      "sourceName": "MASTER_Wood_Painted3.001",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0001": {
+      "sourceName": "MASTER_Bistro_Main_Door",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0002": {
+      "sourceName": "MASTER_Glass_Exterior",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0003": {
+      "sourceName": "MASTER_Concrete1",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0004": {
+      "sourceName": "MASTER_Concrete_Yellow",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0005": {
+      "sourceName": "MASTER_Concrete_Grooved",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0006": {
+      "sourceName": "MASTER_Concrete",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0007": {
+      "sourceName": "Paris_Cashregister",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0008": {
+      "sourceName": "Paris_Cashregister_Buttons",
+      "category": "plastic",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0009": {
+      "sourceName": "Paris_Cashregister_Glass",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0010": {
+      "sourceName": "Paris_Coasters_01",
+      "category": "raw_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0011": {
+      "sourceName": "ToffeeJar_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0012": {
+      "sourceName": "ToffeeJar_Label",
+      "category": "paper",
+      "origin": "confirmed source material family"
+    },
+    "mat_0013": {
+      "sourceName": "CookieJar_Cookies",
+      "category": "food",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0014": {
+      "sourceName": "TransparentGlass.DoubleSided",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0015": {
+      "sourceName": "Paris_LiquorBottle_01_Glass_Wine",
+      "category": "tinted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0016": {
+      "sourceName": "Paris_LiquorBottle_01_Caps",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0017": {
+      "sourceName": "Metal_Chrome1",
+      "category": "polished_metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0018": {
+      "sourceName": "Cloth",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0019": {
+      "sourceName": "Paris_Table_cloth_01",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0020": {
+      "sourceName": "curtainA",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0021": {
+      "sourceName": "curtainB1",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0022": {
+      "sourceName": "Cutlery_chrome",
+      "category": "polished_metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0023": {
+      "sourceName": "Cutlery_details",
+      "category": "polished_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0024": {
+      "sourceName": "Paris_Doormat",
+      "category": "fabric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0025": {
+      "sourceName": "NapkinHolder_01",
+      "category": "polished_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0026": {
+      "sourceName": "Trolley_Plastic",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0027": {
+      "sourceName": "Trolley_Wheels",
+      "category": "rubber",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0028": {
+      "sourceName": "Trolley_Wood_Painted",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0029": {
+      "sourceName": "Paris_BarStool",
+      "category": "varnished_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0030": {
+      "sourceName": "Paris_Beertap",
+      "category": "polished_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0031": {
+      "sourceName": "Paris_CeilingFan",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0032": {
+      "sourceName": "Paris_Ceiling_Lamp",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0033": {
+      "sourceName": "Paris_Table_03",
+      "category": "varnished_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0034": {
+      "sourceName": "Metal_Worn_01",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0035": {
+      "sourceName": "Wood",
+      "category": "varnished_wood",
+      "origin": "confirmed source material family"
+    },
+    "mat_0036": {
+      "sourceName": "Plastic_02",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0037": {
+      "sourceName": "Plants_Metal_Base_01",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0038": {
+      "sourceName": "Plants_plants.DoubleSided",
+      "category": "foliage",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0039": {
+      "sourceName": "Paris_LiquorBottle_02_Glass",
+      "category": "tinted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0040": {
+      "sourceName": "Paris_LiquorBottle_01_Glass",
+      "category": "tinted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0041": {
+      "sourceName": "Paris_LiquorBottle_03_Glass",
+      "category": "tinted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0042": {
+      "sourceName": "Paris_Painting_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0043": {
+      "sourceName": "Paris_Paintings",
+      "category": "paper",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0044": {
+      "sourceName": "Paris_Paintings_Glass",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0045": {
+      "sourceName": "Plates_Details",
+      "category": "ceramic",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0046": {
+      "sourceName": "Plates_Ceramic",
+      "category": "ceramic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0047": {
+      "sourceName": "Rubber_Bar_Mat_01",
+      "category": "rubber",
+      "origin": "confirmed source material family"
+    },
+    "mat_0048": {
+      "sourceName": "Plastic_01",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0049": {
+      "sourceName": "ToffeeJar_Toffee",
+      "category": "food",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0050": {
+      "sourceName": "Paris_Wall_Light_Interior",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0051": {
+      "sourceName": "Paris_Wall_Bulb_Light",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0052": {
+      "sourceName": "Wall_Lamp",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0053": {
+      "sourceName": "Metal_Bronze_01",
+      "category": "brass_copper",
+      "origin": "confirmed source material family"
+    },
+    "mat_0054": {
+      "sourceName": "Paris_Radiator",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0055": {
+      "sourceName": "WickerBasket",
+      "category": "raw_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0056": {
+      "sourceName": "MASTER_Interior_01_Plaster",
+      "category": "plaster",
+      "origin": "confirmed source material family"
+    },
+    "mat_0057": {
+      "sourceName": "MASTER_Interior_01_Wood",
+      "category": "varnished_wood",
+      "origin": "confirmed source material family"
+    },
+    "mat_0058": {
+      "sourceName": "MASTER_Interior_01_Wooden_stuco",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0059": {
+      "sourceName": "MASTER_Interior_01_Plaster_Red",
+      "category": "plaster",
+      "origin": "confirmed source material family"
+    },
+    "mat_0060": {
+      "sourceName": "MASTER_Wood_Painted3",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0061": {
+      "sourceName": "MASTER_Interior_01_Grid",
+      "category": "metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0062": {
+      "sourceName": "MASTER_Interior_01_Brushed_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0063": {
+      "sourceName": "MASTER_Interior_01_Plaster2",
+      "category": "plaster",
+      "origin": "confirmed source material family"
+    },
+    "mat_0064": {
+      "sourceName": "MASTER_Interior_01_Frozen_Glass",
+      "category": "frosted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0065": {
+      "sourceName": "MASTER_Interior_01_Floor_Tile_Hexagonal_BLENDSHADER",
+      "category": "glazed_tile",
+      "origin": "confirmed source material family"
+    },
+    "mat_0066": {
+      "sourceName": "MASTER_Interior_01_Paris_Bartrim",
+      "category": "varnished_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0067": {
+      "sourceName": "MASTER_Interior_01_White_Plastic",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0068": {
+      "sourceName": "MASTER_Interior_01_Grid1",
+      "category": "metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0069": {
+      "sourceName": "MASTER_Interior_01_Material",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0070": {
+      "sourceName": "MASTER_Interior_01_Paris_Lantern",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    }
+  },
+  "bistroexterior": {
+    "mat_0000": {
+      "sourceName": "Foliage_Ivy_leaf_a.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0001": {
+      "sourceName": "Foliage_Ivy_branches",
+      "category": "raw_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0002": {
+      "sourceName": "Foliage_Linde_Tree_Large_Trunk",
+      "category": "raw_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0003": {
+      "sourceName": "Foliage_Linde_Tree_Large_Orange_Leaves.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0004": {
+      "sourceName": "Foliage_Linde_Tree_Large_Green_Leaves.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0005": {
+      "sourceName": "Antenna_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0006": {
+      "sourceName": "Antenna_Plastic_Blue",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0007": {
+      "sourceName": "Antenna_Plastic",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0008": {
+      "sourceName": "Ashtray",
+      "category": "polished_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0009": {
+      "sourceName": "Awnings_Hotel_Fabric",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0010": {
+      "sourceName": "Bistro_Sign_Main",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0011": {
+      "sourceName": "Bistro_Sign_Letters",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0012": {
+      "sourceName": "Banner_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0013": {
+      "sourceName": "Bollards",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0014": {
+      "sourceName": "MASTER_Wood_Painted3",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0015": {
+      "sourceName": "MASTER_Concrete_Grooved",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0016": {
+      "sourceName": "MASTER_Concrete_Smooth",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0017": {
+      "sourceName": "MASTER_Concrete_Plaster1_BLENDSHADER",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0018": {
+      "sourceName": "Spotlight_Glass_Emissive",
+      "category": "emissive_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0019": {
+      "sourceName": "MASTER_Focus",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0020": {
+      "sourceName": "MASTER_Grain_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0021": {
+      "sourceName": "MASTER_Glass_Exterior",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0022": {
+      "sourceName": "MASTER_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0023": {
+      "sourceName": "MASTER_Light_Bulb",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0024": {
+      "sourceName": "MASTER_Metal_Pipe",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0025": {
+      "sourceName": "MASTER_Forge_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0026": {
+      "sourceName": "MASTER_Focus_Ornament",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0027": {
+      "sourceName": "MASTER_Wood_Polished",
+      "category": "varnished_wood",
+      "origin": "confirmed source material family"
+    },
+    "mat_0028": {
+      "sourceName": "MASTER_Roofing_Shingle_Grey",
+      "category": "roof",
+      "origin": "confirmed source material family"
+    },
+    "mat_0029": {
+      "sourceName": "MASTER_Roofing_Shingle_Green",
+      "category": "roof",
+      "origin": "confirmed source material family"
+    },
+    "mat_0030": {
+      "sourceName": "MASTER_Plastic",
+      "category": "plastic",
+      "origin": "confirmed source material family"
+    },
+    "mat_0031": {
+      "sourceName": "MASTER_Concrete1",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0032": {
+      "sourceName": "MASTER_Curtains",
+      "category": "fabric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0033": {
+      "sourceName": "MASTER_Glass_Dirty_MASKED",
+      "category": "dirty_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0034": {
+      "sourceName": "MASTER_Concrete",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0035": {
+      "sourceName": "MASTER_Bistro_Main_Door",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0036": {
+      "sourceName": "MASTER_Concrete_Yellow",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0037": {
+      "sourceName": "MASTER_Trim_Cornice",
+      "category": "stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0038": {
+      "sourceName": "Emissive_StreetLight",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0039": {
+      "sourceName": "MASTER_Side_Letters",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0040": {
+      "sourceName": "MASTER_Glass_Dirty",
+      "category": "dirty_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0041": {
+      "sourceName": "MASTER_Awning_Fabric_Cyan",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0042": {
+      "sourceName": "MASTER_Doors",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0043": {
+      "sourceName": "MASTER_Black_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0044": {
+      "sourceName": "MASTER_Wood_Painted_Green",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0045": {
+      "sourceName": "Paris_Chair_01",
+      "category": "varnished_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0046": {
+      "sourceName": "Concrete",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0047": {
+      "sourceName": "Plaster",
+      "category": "plaster",
+      "origin": "confirmed source material family"
+    },
+    "mat_0048": {
+      "sourceName": "Concrete2",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0049": {
+      "sourceName": "Chimneys_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0050": {
+      "sourceName": "Concrete_Striped",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0051": {
+      "sourceName": "ElectricBox",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0052": {
+      "sourceName": "Foliage_Paris_Flowers",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0053": {
+      "sourceName": "Paris_LiquorBottle_01_Glass_Wine",
+      "category": "tinted_glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0054": {
+      "sourceName": "Paris_LiquorBottle_01_Caps",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0055": {
+      "sourceName": "Paris_LiquorBottle_01_Labels",
+      "category": "paper",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0056": {
+      "sourceName": "Balcony_Concrete",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0057": {
+      "sourceName": "Balcony_Trims",
+      "category": "stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0058": {
+      "sourceName": "Balcony_Ornaments",
+      "category": "stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0059": {
+      "sourceName": "Balcony_Green_Wood",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0060": {
+      "sourceName": "MenuSign_01",
+      "category": "paper",
+      "origin": "confirmed source material family"
+    },
+    "mat_0061": {
+      "sourceName": "MenuSign_02_Mesh",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0062": {
+      "sourceName": "MenuSign_02_Glass",
+      "category": "glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0063": {
+      "sourceName": "NapkinHolder",
+      "category": "polished_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0064": {
+      "sourceName": "Plantpots",
+      "category": "ceramic_matte",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0065": {
+      "sourceName": "Shopsign_Bakery",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0066": {
+      "sourceName": "Shopsign_Ties_Shop",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0067": {
+      "sourceName": "Shopsign_Book_Store_Emissive",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0068": {
+      "sourceName": "Shopsign_Pharmacy_Emissive",
+      "category": "emitter_green",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0069": {
+      "sourceName": "Sidewalkbarrier",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0070": {
+      "sourceName": "Streetlight_Metal",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0071": {
+      "sourceName": "Paris_StringLights_01_White_Color",
+      "category": "glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0072": {
+      "sourceName": "Streetlight_Support_Bulb",
+      "category": "metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0073": {
+      "sourceName": "Streetlight_Chains",
+      "category": "metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0074": {
+      "sourceName": "Paris_StreetPivot",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0075": {
+      "sourceName": "Paris_StreetSign_01",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0076": {
+      "sourceName": "Pavement_Curbstones",
+      "category": "stone",
+      "origin": "confirmed source material family"
+    },
+    "mat_0077": {
+      "sourceName": "Pavement_Cobblestone_Small_BLENDSHADER",
+      "category": "stone",
+      "origin": "confirmed source material family"
+    },
+    "mat_0078": {
+      "sourceName": "Pavement_Cobblestone_Big_BLENDSHADER",
+      "category": "stone",
+      "origin": "confirmed source material family"
+    },
+    "mat_0079": {
+      "sourceName": "Pavement_Brick_BLENDSHADER",
+      "category": "brick",
+      "origin": "confirmed source material family"
+    },
+    "mat_0080": {
+      "sourceName": "Pavement_Cobblestone_02",
+      "category": "stone",
+      "origin": "confirmed source material family"
+    },
+    "mat_0081": {
+      "sourceName": "Pavement_Ground_Wet",
+      "category": "wet_stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0082": {
+      "sourceName": "Pavement_Cobblestone_Wet_BLENDSHADER",
+      "category": "wet_stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0083": {
+      "sourceName": "Pavement_Cobblestone_Wet_Leaves_BLENDSHADER",
+      "category": "wet_stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0084": {
+      "sourceName": "Pavement_Cobble_Leaves_BLENDSHADER",
+      "category": "stone",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0085": {
+      "sourceName": "Pavement_Cobblestone_01_BLENDSHADER",
+      "category": "stone",
+      "origin": "confirmed source material family"
+    },
+    "mat_0086": {
+      "sourceName": "MASTER_Brick_Small_Red_BLENDSHADER",
+      "category": "brick",
+      "origin": "confirmed source material family"
+    },
+    "mat_0087": {
+      "sourceName": "Concrete3",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0088": {
+      "sourceName": "Paris_Table_Terrace",
+      "category": "varnished_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0089": {
+      "sourceName": "Paris_TrafficSign_A",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0090": {
+      "sourceName": "Trashcan",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0091": {
+      "sourceName": "Foliage_Flowers.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0092": {
+      "sourceName": "Spotlight_Main",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0093": {
+      "sourceName": "Spotlight_Emissive",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0094": {
+      "sourceName": "Vespa_Headlight",
+      "category": "glass",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0095": {
+      "sourceName": "Foliage_Leaves.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0096": {
+      "sourceName": "Foliage_Trunk",
+      "category": "raw_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0097": {
+      "sourceName": "Vespa_Odometer_Glass",
+      "category": "glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0098": {
+      "sourceName": "Vespa",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0099": {
+      "sourceName": "Vespa_Odometer",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0100": {
+      "sourceName": "Foliage_Bux_Hedges46.DoubleSided",
+      "category": "foliage",
+      "origin": "confirmed source material family"
+    },
+    "mat_0101": {
+      "sourceName": "Awnings_Fabric",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0102": {
+      "sourceName": "Awnings_Beams",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0103": {
+      "sourceName": "MASTER_Brick_Large_Beige_BLENDSHADER",
+      "category": "brick",
+      "origin": "confirmed source material family"
+    },
+    "mat_0104": {
+      "sourceName": "MASTER_Wood_Brown",
+      "category": "varnished_wood",
+      "origin": "confirmed source material family"
+    },
+    "mat_0105": {
+      "sourceName": "MASTER_Concrete_Plaster",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0106": {
+      "sourceName": "MASTER_Brick_Large_White",
+      "category": "brick",
+      "origin": "confirmed source material family"
+    },
+    "mat_0107": {
+      "sourceName": "MASTER_Building_Details",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0108": {
+      "sourceName": "MASTER_Wood_Painted_Cyan",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0109": {
+      "sourceName": "MASTER_Brick_Small_Red",
+      "category": "brick",
+      "origin": "confirmed source material family"
+    },
+    "mat_0110": {
+      "sourceName": "MASTER_Roofing_Metal_01",
+      "category": "metal",
+      "origin": "confirmed source material family"
+    },
+    "mat_0111": {
+      "sourceName": "MASTER_Room_Interior",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0112": {
+      "sourceName": "MASTER_Awning_Beams",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0113": {
+      "sourceName": "MASTER_Boulangerie",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0114": {
+      "sourceName": "MASTER_Frosted_Glass",
+      "category": "frosted_glass",
+      "origin": "confirmed source material family"
+    },
+    "mat_0115": {
+      "sourceName": "MASTER_Concrete_White",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0116": {
+      "sourceName": "MASTER_Bronze_BLENDSHADER",
+      "category": "brass_copper",
+      "origin": "confirmed source material family"
+    },
+    "mat_0117": {
+      "sourceName": "MASTER_Awning_Fabric_Red",
+      "category": "fabric",
+      "origin": "confirmed source material family"
+    },
+    "mat_0118": {
+      "sourceName": "MASTER_Book_Covers",
+      "category": "paper",
+      "origin": "confirmed source material family"
+    },
+    "mat_0119": {
+      "sourceName": "MASTER_Concrete_Smooth_BLENDSHADER",
+      "category": "concrete",
+      "origin": "confirmed source material family"
+    },
+    "mat_0120": {
+      "sourceName": "MASTER_Wood_Painted_Green_BLENDSHADER",
+      "category": "painted_wood",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0121": {
+      "sourceName": "MASTER_Rollup_Door",
+      "category": "painted_metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0122": {
+      "sourceName": "MASTER_Details_Dark",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0123": {
+      "sourceName": "LanternEmissive",
+      "category": "emitter_warm",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0124": {
+      "sourceName": "Pavement_Manhole_Cover",
+      "category": "metal",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0125": {
+      "sourceName": "Stringlights",
+      "category": "mixed_dielectric",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0126": {
+      "sourceName": "Paris_StringLights_01_Orange_Color_Emissive",
+      "category": "emitter_orange",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0127": {
+      "sourceName": "Paris_StringLights_01_Red_Color_Emissive",
+      "category": "emitter_red",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0128": {
+      "sourceName": "Paris_StringLights_01_White_Color_Emissive",
+      "category": "emitter_white",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0129": {
+      "sourceName": "Paris_StringLights_01_Pink_Color_Emissive",
+      "category": "emitter_pink",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0130": {
+      "sourceName": "Paris_StringLights_01_Blue_Color_Emissive",
+      "category": "emitter_blue",
+      "origin": "explicit per-reference assessment"
+    },
+    "mat_0131": {
+      "sourceName": "Paris_StringLights_01_Green_Color_Emissive",
+      "category": "emitter_green",
+      "origin": "explicit per-reference assessment"
+    }
+  }
+}
