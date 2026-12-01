@@ -1,0 +1,48 @@
+name: Build Bistro 003 R2 full material review and lights
+on:
+  push:
+    branches: [main]
+    paths: ['tools/bistro_003_r2.py', 'tools/bistro_material_policy.py', '.github/workflows/bistro-003-r2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bistro-003-r2
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch immutable baseline and fidelity metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download bistro-001 -p Bistro-001.zip -p SHA256SUMS-001.txt
+          sha256sum -c SHA256SUMS-001.txt
+          gh run download 46366282826 -n Bistro-002-fidelity-overlay -D overlay
+      - name: Build and verify standalone scenes
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/bistro_003_r2.py tools/bistro_material_policy.py
+          python3 tools/bistro_material_policy.py
+          python3 tools/bistro_003_r2.py Bistro-001.zip overlay output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bistro-003-R2-native-scenes
+          path: output/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publish new scene release without replacing baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view bistro-003-r2 >/dev/null 2>&1; then
+            echo "Bistro 003 R2 already exists; refusing overwrite"
+            exit 1
+          fi
+          gh release create bistro-003-r2 output/*.zip output/*.json --target "$GITHUB_SHA" --title "Bistro 003 R2 — full PBR review and lights" --notes "Standalone interior and exterior WARP scenes. Review of all 203 material entries, native scalar material corrections and point lights; immutable baseline geometry. Structural validation only; GPU visual check pending." --prerelease
